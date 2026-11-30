@@ -9,11 +9,11 @@ export type PricingTier = {
   highlight?: boolean;
 };
 
-// Brands have one plan: $50/month with everything included.
+// Brands have one plan: $99/month with everything included.
 export const PRICING_TIERS: PricingTier[] = [
   {
     name: "Brand intelligence",
-    price: "$50",
+    price: "$99",
     audience: "For any brand selling hair products",
     includes: [
       "Full product score matrix across 6 hair profiles",

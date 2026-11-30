@@ -22,7 +22,7 @@ import { firstNameOf, generateSignInLink, siteUrl } from "@/lib/brandSignup";
 
 export const dynamic = "force-dynamic";
 
-// The one brand plan ($50/month) in cents. Anything else is not a brand plan.
+// The one brand plan ($99/month) in cents. Anything else is not a brand plan.
 function tierForAmount(cents: number | null | undefined): string | null {
   if (cents == null) return null;
   return cents === BRAND_PLAN.cents ? BRAND_PLAN.dbTier : null;

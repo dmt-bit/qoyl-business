@@ -7,7 +7,7 @@ export type AccountType = "brand" | "hair_seller";
 // use); it isn't shown anywhere in the UI.
 export const BRAND_PLAN = {
   label: "Brand intelligence",
-  price: "$50/month",
+  price: "$99/month",
   cents: 5000,
   dbTier: "early_stage" as const,
   envVar: "STRIPE_LINK_BRAND_EARLY_STAGE",

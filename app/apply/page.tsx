@@ -57,7 +57,7 @@ export default function ApplyPage() {
   return (
     <ApplyShell label="brand application" title="apply for brand access">
       <div className="mb-10">
-        <p className="font-mono text-[32px] font-bold leading-none text-[#0a0a0a]">$50/month</p>
+        <p className="font-mono text-[32px] font-bold leading-none text-[#0a0a0a]">$99/month</p>
         <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#888]">
           full brand intelligence · cancel any time
         </p>

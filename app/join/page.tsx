@@ -23,7 +23,7 @@ const PLANS: Plan[] = [
   {
     key: "brand",
     label: "brand",
-    price: "$50/mo",
+    price: "$99/mo",
     body: "geographic scan data. neighborhood-level product performance. real buyer intelligence.",
     cta: "join as a brand →",
     href: "https://buy.stripe.com/fZu3cw4mp6t16Uw1vS3ks0e",

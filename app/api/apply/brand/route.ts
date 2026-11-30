@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const SOURCE_OPTIONS = new Set(["instagram", "tiktok", "friend_or_referral", "search", "other"]);
 
-// Self-serve brand signup. One plan ($50/month), so no tier in the request.
+// Self-serve brand signup. One plan ($99/month), so no tier in the request.
 // A valid application creates the account (pending_payment) and emails the
 // applicant the payment link. hey@qoyl.live gets an alert for every submission.
 export async function POST(request: Request) {
