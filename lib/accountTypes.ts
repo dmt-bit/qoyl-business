@@ -15,12 +15,27 @@ export const BRAND_PLAN = {
 // Legacy aliases kept so callers that imported STARTER_PLAN don't break.
 export const STARTER_PLAN = BRAND_PLAN;
 
-export const HAIR_SELLER_PLAN = { label: "Hair seller listing", price: "$50/month", envVar: "STRIPE_LINK_HAIR_SELLER" };
+// Hair sellers use the same $99/month plan and Stripe link as brands.
+export const HAIR_SELLER_PLAN = {
+  label: "Business account",
+  price: "$99/month",
+  stripeUrl: BRAND_PLAN.stripeUrl,
+};
 
-// Stripe Payment Links accept ?prefilled_email= so the applicant doesn't
-// retype it. Returns null when the env var isn't configured.
-// client_reference_id ties the payment to a brand_accounts row for the Stripe
-// webhook (app/api/webhooks/brand-stripe); Payment Links accept it as a URL param.
+export type PaymentOption = { label: string; price: string; url: string };
+
+// Payment Link for a hair seller approval email, with prefilled email.
+export function paymentOptionsFor(type: "hair_seller", email: string): PaymentOption[] {
+  try {
+    const url = new URL(HAIR_SELLER_PLAN.stripeUrl);
+    url.searchParams.set("prefilled_email", email);
+    return [{ label: HAIR_SELLER_PLAN.label, price: HAIR_SELLER_PLAN.price, url: url.toString() }];
+  } catch {
+    return [];
+  }
+}
+
+// paymentLink kept for any callers that still reference it via env var.
 export function paymentLink(envVar: string, email: string, clientReferenceId?: string | null): string | null {
   const base = process.env[envVar];
   if (!base) return null;
@@ -32,14 +47,6 @@ export function paymentLink(envVar: string, email: string, clientReferenceId?: s
   } catch {
     return null;
   }
-}
-
-export type PaymentOption = { label: string; price: string; url: string };
-
-// Payment Link for a hair seller approval email. Empty when the env var isn't set.
-export function paymentOptionsFor(type: "hair_seller", email: string): PaymentOption[] {
-  const url = paymentLink(HAIR_SELLER_PLAN.envVar, email);
-  return url ? [{ label: HAIR_SELLER_PLAN.label, price: HAIR_SELLER_PLAN.price, url }] : [];
 }
 
 // The brand's Payment Link, with prefilled email and client_reference_id.
