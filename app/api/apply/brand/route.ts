@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { NOTIFY_EMAIL, sendEmail } from "@/lib/email";
 import { applicationAlertEmail } from "@/lib/emailTemplates";
-import { STARTER_PLAN } from "@/lib/accountTypes";
+import { BRAND_PLAN } from "@/lib/accountTypes";
 import { PaymentNotConfiguredError, startBrandSignup } from "@/lib/brandSignup";
 import { str, validEmail } from "@/lib/applications";
 
@@ -35,18 +35,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { success: false, message: "Add a website or an instagram handle." },
       { status: 400 }
-    );
-  }
-
-  // Try the new env var first; fall back to the legacy one while the new
-  // Stripe link is being configured in Vercel.
-  const stripeUrl =
-    process.env.STRIPE_LINK_BRAND_STARTER ?? process.env.STRIPE_LINK_BRAND_EARLY_STAGE;
-  if (!stripeUrl) {
-    console.error("No Stripe link configured (tried STRIPE_LINK_BRAND_STARTER, STRIPE_LINK_BRAND_EARLY_STAGE)");
-    return NextResponse.json(
-      { success: false, message: "Payment configuration error. Contact hey@qoyl.live." },
-      { status: 500 }
     );
   }
 
@@ -99,7 +87,7 @@ export async function POST(request: Request) {
       ["BRAND", companyName],
       ["CONTACT", contactName],
       ["EMAIL", email],
-      ["PLAN", `${STARTER_PLAN.label} · ${STARTER_PLAN.price}`],
+      ["PLAN", `${BRAND_PLAN.label} · ${BRAND_PLAN.price}`],
       ["WEBSITE", website ?? ""],
       ["INSTAGRAM", instagram ?? ""],
       ["PRODUCT TO SCORE", productToScore ?? ""],

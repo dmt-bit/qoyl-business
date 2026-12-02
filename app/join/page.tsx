@@ -22,9 +22,9 @@ const PLANS: Plan[] = [
   },
   {
     key: "brand",
-    label: "brand · starter",
+    label: "brand",
     price: "$99/mo",
-    body: "geographic scan data. neighborhood-level product performance. real buyer intelligence. founding rate locked for life.",
+    body: "geographic scan data. neighborhood-level product performance. real buyer intelligence.",
     cta: "apply for brand access →",
     href: "/apply",
   },

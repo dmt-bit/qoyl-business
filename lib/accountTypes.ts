@@ -1,32 +1,19 @@
-// Single source of truth for the B2B account types: prices (keep in sync with
-// public/marketing/*.html), and the Stripe Payment Link env var each plan's
-// emails point at.
+// Single source of truth for the B2B account types: prices and Stripe links.
 export type AccountType = "brand" | "hair_seller";
 
-// Starter: founding rate, 5 products.
-export const STARTER_PLAN = {
-  label: "Starter",
+// One brand plan: $99/month.
+export const BRAND_PLAN = {
+  label: "Brand account",
   price: "$99/month",
   cents: 9900,
   dbTier: "early_stage" as const,
-  envVar: "STRIPE_LINK_BRAND_STARTER",
-  // Fall back to old key while the new link is being set up in Vercel.
-  legacyEnvVar: "STRIPE_LINK_BRAND_EARLY_STAGE",
+  // Stripe Payment Link — append prefilled_email and client_reference_id as
+  // query params (Payment Links accept both natively).
+  stripeUrl: "https://buy.stripe.com/8x27sM6ux18H7YA6Qc3ks0g",
 };
 
-// Growth: founding rate, 20 products + fulfillment included. Apply flow
-// will add a Growth path once an upgrade UX is designed; for now only
-// STARTER is used in the apply form.
-export const GROWTH_PLAN = {
-  label: "Growth",
-  price: "$149/month",
-  cents: 14900,
-  dbTier: "growth" as const,
-  envVar: "STRIPE_LINK_BRAND_GROWTH",
-};
-
-// Legacy alias used in alert emails and anywhere else still referencing BRAND_PLAN.
-export const BRAND_PLAN = STARTER_PLAN;
+// Legacy aliases kept so callers that imported STARTER_PLAN don't break.
+export const STARTER_PLAN = BRAND_PLAN;
 
 export const HAIR_SELLER_PLAN = { label: "Hair seller listing", price: "$50/month", envVar: "STRIPE_LINK_HAIR_SELLER" };
 
@@ -55,11 +42,14 @@ export function paymentOptionsFor(type: "hair_seller", email: string): PaymentOp
   return url ? [{ label: HAIR_SELLER_PLAN.label, price: HAIR_SELLER_PLAN.price, url }] : [];
 }
 
-// The brand's Starter Payment Link, with client_reference_id = brand_accounts.id.
-// Falls back to the legacy env var while the new link is being configured.
+// The brand's Payment Link, with prefilled email and client_reference_id.
 export function brandPaymentUrl(email: string, brandAccountId: string): string | null {
-  return (
-    paymentLink(STARTER_PLAN.envVar, email, brandAccountId) ??
-    paymentLink(STARTER_PLAN.legacyEnvVar, email, brandAccountId)
-  );
+  try {
+    const url = new URL(BRAND_PLAN.stripeUrl);
+    url.searchParams.set("prefilled_email", email);
+    url.searchParams.set("client_reference_id", brandAccountId);
+    return url.toString();
+  } catch {
+    return null;
+  }
 }

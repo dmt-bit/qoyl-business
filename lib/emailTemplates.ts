@@ -298,7 +298,7 @@ export function brandWelcomeWithPaymentEmail(params: {
 }): EmailContent {
   const subject = "welcome to qoyl — complete your brand setup";
   const productLabel = params.productToScore?.trim() || "your first product";
-  const cta = "complete setup — $99/month (starter) →";
+  const cta = "complete setup — $99/month →";
 
   const text = `hey ${params.firstName},
 
@@ -307,7 +307,7 @@ your qoyl brand account is ready. ${params.brandName} is one step away from your
 WHAT HAPPENS NEXT
 
 01  complete your payment
-    $99/month starter · founding rate locked for life · cancel any time
+    $99/month · cancel any time
 
 02  we score ${productLabel}
     you'll see your product scored across 6 hair profiles immediately after setup
@@ -352,7 +352,7 @@ questions? reply here — every message read personally.
       p(`hey ${esc(params.firstName)},`) +
       p(`your qoyl brand account is ready. <strong>${esc(params.brandName)}</strong> is one step away from your full ingredient intelligence dashboard.`) +
       `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0;">
-${step("01", "complete your payment", "$99/month starter · founding rate locked for life · cancel any time")}
+${step("01", "complete your payment", "$99/month · cancel any time")}
 ${step("02", `we score ${esc(productLabel)}`, "you'll see your product scored across 6 hair profiles immediately after setup")}
 ${step("03", "your dashboard goes live", "scores, segments, ingredient flags, and reformulation signals — all on day one")}
 <tr><td colspan="2" style="border-top:1px solid #e8e8e8;"></td></tr>
@@ -400,7 +400,7 @@ hey@qoyl.live`;
       button(params.magicLinkUrl, "sign in to your dashboard →") +
       fieldTable([
         ["FIRST UP", `${params.productToScore} score report`],
-        ["PLAN", "starter · $99/month · founding rate"],
+        ["PLAN", "brand account · $99/month"],
       ]) +
       `<p style="margin:16px 0 0;font-family:${FONT};font-size:11px;font-weight:300;color:#888888;line-height:1.6;">this sign-in link works once and expires shortly. if it has expired, sign in at <a href="${esc(params.loginUrl)}" style="color:#0a0a0a;">${esc(params.loginUrl.replace(/^https?:\/\//, ""))}</a> with your email.</p>` +
       sign

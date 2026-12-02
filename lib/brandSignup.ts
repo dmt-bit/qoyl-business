@@ -114,7 +114,7 @@ export async function startBrandSignup(input: BrandSignupInput): Promise<BrandSi
   const accountId: string = existing?.id ?? randomUUID();
   const paymentUrl = brandPaymentUrl(input.email, accountId);
   if (!paymentUrl) {
-    throw new PaymentNotConfiguredError("STRIPE_LINK_BRAND_EARLY_STAGE is not set or invalid");
+    throw new PaymentNotConfiguredError("brandPaymentUrl returned null — check BRAND_PLAN.stripeUrl");
   }
 
   const accountFields = {

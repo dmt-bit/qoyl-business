@@ -10,13 +10,13 @@ export type PricingTier = {
   highlight?: boolean;
 };
 
-// Two founding tiers. Rates are locked for life for early brands.
+// One brand plan: $99/month. Everything included.
 export const PRICING_TIERS: PricingTier[] = [
   {
-    name: "Starter",
+    name: "Brand account",
     price: "$99",
-    priceNote: "founding rate · locked for life",
-    audience: "Up to 5 products",
+    priceNote: "cancel any time",
+    audience: "For any brand selling hair products",
     includes: [
       "Full product score matrix across 6 hair profiles",
       "Segment breakdown by curl type and porosity",
@@ -24,26 +24,10 @@ export const PRICING_TIERS: PricingTier[] = [
       "Reformulation signals",
       "Geographic demand data",
       "Style match placement tracking",
+      "Unlimited products",
     ],
-    bestFor: "Brands testing 1–5 formulas and want ingredient-level insight",
+    bestFor: "Brands that want to know how their formulas perform across real hair types",
     cta: "Apply for brand access →",
     ctaHref: "/apply",
-  },
-  {
-    name: "Growth",
-    price: "$149",
-    priceNote: "founding rate · locked for life",
-    audience: "Up to 20 products · fulfillment included",
-    includes: [
-      "Everything in Starter",
-      "Up to 20 products scored",
-      "Fulfillment included",
-      "Priority scoring queue",
-      "Early access to new data features",
-    ],
-    bestFor: "Brands scaling their line and wanting fulfillment handled",
-    cta: "Contact us for Growth access →",
-    ctaHref: "mailto:hey@qoyl.live?subject=Growth%20plan",
-    highlight: true,
   },
 ];

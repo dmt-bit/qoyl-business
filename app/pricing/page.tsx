@@ -30,14 +30,14 @@ export default function PricingPage() {
             Pricing
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl leading-tight text-cream">
-            Founding brand rates
+            Simple, transparent pricing
           </h1>
           <p className="mt-4 text-lg text-sand leading-relaxed">
-            Lock your rate now. It stays the same as long as you're subscribed.
+            One plan. Everything included. Cancel any time.
           </p>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-3xl gap-6 sm:grid-cols-2">
+        <div className="mx-auto mt-16 grid max-w-md gap-6">
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.name}
@@ -59,12 +59,12 @@ export default function PricingPage() {
               <p className="mt-1 font-mono text-[10px] tracking-[0.1em] text-muted">
                 {tier.priceNote}
               </p>
-              <p className="mt-3 text-sm text-sand">{tier.audience}</p>
+              <p className="mt-3 text-sm text-muted">{tier.audience}</p>
 
               <ul className="mt-6 flex-1 space-y-3 border-t border-warm/10 pt-6">
                 {tier.includes.map((item) => (
                   <li key={item} className="flex gap-2 text-sm text-sand">
-                    <span className="text-bronze2 shrink-0" aria-hidden>
+                    <span className="text-bronze2" aria-hidden>
                       ✓
                     </span>
                     {item}

@@ -59,7 +59,7 @@ export default function ApplyPage() {
       <div className="mb-10">
         <p className="font-mono text-[32px] font-bold leading-none text-[#0a0a0a]">$99/month</p>
         <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-[#888]">
-          starter · founding rate locked for life · cancel any time
+          full brand intelligence · cancel any time
         </p>
       </div>
 
