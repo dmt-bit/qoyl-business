@@ -125,8 +125,6 @@ export default async function AdminHairSellersPage({
           )}
           {accounts.map((account) => {
             const pending = account.products.filter((p) => p.product_status === "pending_review");
-            const approved = account.products.filter((p) => p.product_status === "approved");
-            const rejected = account.products.filter((p) => p.product_status === "rejected");
 
             return (
               <div key={account.id} className="border border-[#0a0a0a]">
