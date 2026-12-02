@@ -257,3 +257,23 @@ export async function approveVendorProfile(formData: FormData) {
   if (error) console.error("[approveVendorProfile] update failed", { id, error: error.message });
   redirect(`/admin/vendors?password=${encodeURIComponent(password)}`);
 }
+
+// Approve or reject a single hair seller product from the review queue.
+export async function setHairProductStatus(formData: FormData) {
+  "use server";
+  const password = formData.get("password");
+  if (typeof password !== "string" || password !== process.env.ADMIN_PASSWORD) {
+    throw new Error("Unauthorized");
+  }
+  const productId = formData.get("product_id");
+  const status = formData.get("status");
+  if (typeof productId !== "string" || !["approved", "rejected"].includes(status as string)) {
+    throw new Error("Invalid request");
+  }
+  const { error } = await getSupabaseAdmin()
+    .from("fake_hair_products")
+    .update({ product_status: status })
+    .eq("id", productId);
+  if (error) console.error("[setHairProductStatus] update failed", { productId, error: error.message });
+  redirect(`/admin/hair-sellers?password=${encodeURIComponent(password as string)}`);
+}

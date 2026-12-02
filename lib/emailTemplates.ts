@@ -409,6 +409,49 @@ hey@qoyl.live`;
   return { subject, text, html };
 }
 
+// -- Hair seller welcome (sent immediately after Stripe payment) -------------
+// No application review step — payment confirms access.
+export function hairSellerWelcomeEmail(params: {
+  firstName: string;
+  companyName: string;
+  magicLinkUrl: string;
+  loginUrl: string;
+}): EmailContent {
+  const subject = "you're in — set up your qoyl catalog";
+  const text = `hey ${params.firstName},
+
+payment confirmed. your qoyl business account for ${params.companyName} is live.
+
+sign in to your dashboard and add your products:
+${params.magicLinkUrl}
+
+once you upload your catalog, we review each product before it surfaces in shoppers' style match results — usually within 24 hours.
+
+this sign-in link works once and expires shortly. if it has expired, go here:
+${params.loginUrl}
+
+questions? reply to this email.
+
+D
+Founder, Qoyl`;
+  const html = layout(
+    "payment confirmed — add your products to get matched.",
+    h1("you're in.") +
+      p(`hey ${esc(params.firstName)},`) +
+      p(`payment confirmed. your <strong>${esc(params.companyName)}</strong> account is live. sign in and upload your catalog to start being matched into shopper style lists.`) +
+      button(params.magicLinkUrl, "set up your catalog →") +
+      fieldTable([
+        ["NEXT STEP", "add your products + colorways"],
+        ["REVIEW", "each product is reviewed before it goes live in matches"],
+        ["TIMELINE", "usually within 24 hours of upload"],
+        ["PLAN", "business account · $99/month · first month free"],
+      ]) +
+      `<p style="margin:16px 0 0;font-family:${FONT};font-size:11px;font-weight:300;color:#888888;line-height:1.6;">this sign-in link works once and expires shortly. if it has expired, go to <a href="${esc(params.loginUrl)}" style="color:#0a0a0a;">${esc(params.loginUrl.replace(/^https?:\/\//, ""))}</a> and sign in with your email.</p>` +
+      sign
+  );
+  return { subject, text, html };
+}
+
 // Sign-in link requested from /login.
 export function signInLinkEmail(params: { firstName: string; magicLinkUrl: string }): EmailContent {
   const subject = "your qoyl sign-in link";

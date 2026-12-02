@@ -15,7 +15,7 @@ const PLANS: Plan[] = [
     key: "hair-seller",
     label: "hair seller",
     price: "$99/mo",
-    body: "your bundles surface in style matches for buyers whose texture and color goals match your inventory.",
+    body: "pay now, dashboard access is instant. upload your catalog and products go live in matches within 24 hours.",
     cta: "join as a hair seller →",
     href: "https://buy.stripe.com/8x27sM6ux18H7YA6Qc3ks0g",
     featured: true,

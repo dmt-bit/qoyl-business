@@ -145,6 +145,8 @@ export async function POST(request: Request) {
   for (const row of rows) {
     const existingId = idByName.get(row.product_name);
     if (existingId) {
+      // Updates preserve the existing product_status so an approved product
+      // isn't bumped back to pending just because the seller refreshed its data.
       const { error } = await admin.from("fake_hair_products").update(row).eq("id", existingId);
       if (error) {
         console.error("[hair-seller/catalog] update failed:", row.product_name, error);
@@ -152,7 +154,11 @@ export async function POST(request: Request) {
       }
       updated += 1;
     } else {
-      const { error } = await admin.from("fake_hair_products").insert(row);
+      // New products land in the review queue — they won't surface in matches
+      // until an admin flips product_status to 'approved'.
+      const { error } = await admin
+        .from("fake_hair_products")
+        .insert({ ...row, product_status: "pending_review" });
       if (error) {
         console.error("[hair-seller/catalog] insert failed:", row.product_name, error);
         return NextResponse.json({ error: `Failed adding "${row.product_name}".`, added, updated }, { status: 500 });
@@ -161,5 +167,11 @@ export async function POST(request: Request) {
     }
   }
 
-  return NextResponse.json({ added, updated });
+  return NextResponse.json({
+    added,
+    updated,
+    note: added > 0
+      ? `${added} new product${added === 1 ? "" : "s"} submitted for review — usually approved within 24 hours.`
+      : undefined,
+  });
 }

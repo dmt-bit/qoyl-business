@@ -5,6 +5,7 @@
 const NAV: { key: string; label: string; disabled?: boolean }[] = [
   { key: "overview", label: "overview" },
   { key: "vendors", label: "vendors" },
+  { key: "hair-sellers", label: "hair sellers" },
   { key: "brands", label: "brands" },
   { key: "events", label: "events", disabled: true },
   { key: "settings", label: "settings", disabled: true },
@@ -13,6 +14,7 @@ const NAV: { key: string; label: string; disabled?: boolean }[] = [
 function hrefFor(key: string, password: string): string {
   const p = encodeURIComponent(password);
   if (key === "vendors") return `/admin/vendors?password=${p}`;
+  if (key === "hair-sellers") return `/admin/hair-sellers?password=${p}`;
   if (key === "brands") return `/admin?password=${p}&tab=brand_accounts`;
   return `/admin?password=${p}`;
 }
