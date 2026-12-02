@@ -3,15 +3,30 @@
 // emails point at.
 export type AccountType = "brand" | "hair_seller";
 
-// Brands have one plan. The DB keeps the 'early_stage' value (the only one in
-// use); it isn't shown anywhere in the UI.
-export const BRAND_PLAN = {
-  label: "Brand intelligence",
+// Starter: founding rate, 5 products.
+export const STARTER_PLAN = {
+  label: "Starter",
   price: "$99/month",
-  cents: 5000,
+  cents: 9900,
   dbTier: "early_stage" as const,
-  envVar: "STRIPE_LINK_BRAND_EARLY_STAGE",
+  envVar: "STRIPE_LINK_BRAND_STARTER",
+  // Fall back to old key while the new link is being set up in Vercel.
+  legacyEnvVar: "STRIPE_LINK_BRAND_EARLY_STAGE",
 };
+
+// Growth: founding rate, 20 products + fulfillment included. Apply flow
+// will add a Growth path once an upgrade UX is designed; for now only
+// STARTER is used in the apply form.
+export const GROWTH_PLAN = {
+  label: "Growth",
+  price: "$149/month",
+  cents: 14900,
+  dbTier: "growth" as const,
+  envVar: "STRIPE_LINK_BRAND_GROWTH",
+};
+
+// Legacy alias used in alert emails and anywhere else still referencing BRAND_PLAN.
+export const BRAND_PLAN = STARTER_PLAN;
 
 export const HAIR_SELLER_PLAN = { label: "Hair seller listing", price: "$50/month", envVar: "STRIPE_LINK_HAIR_SELLER" };
 
@@ -40,7 +55,11 @@ export function paymentOptionsFor(type: "hair_seller", email: string): PaymentOp
   return url ? [{ label: HAIR_SELLER_PLAN.label, price: HAIR_SELLER_PLAN.price, url }] : [];
 }
 
-// The brand's own Payment Link, with client_reference_id = brand_accounts.id.
+// The brand's Starter Payment Link, with client_reference_id = brand_accounts.id.
+// Falls back to the legacy env var while the new link is being configured.
 export function brandPaymentUrl(email: string, brandAccountId: string): string | null {
-  return paymentLink(BRAND_PLAN.envVar, email, brandAccountId);
+  return (
+    paymentLink(STARTER_PLAN.envVar, email, brandAccountId) ??
+    paymentLink(STARTER_PLAN.legacyEnvVar, email, brandAccountId)
+  );
 }

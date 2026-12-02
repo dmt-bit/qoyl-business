@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { NOTIFY_EMAIL, sendEmail } from "@/lib/email";
 import { applicationAlertEmail } from "@/lib/emailTemplates";
-import { BRAND_PLAN } from "@/lib/accountTypes";
+import { STARTER_PLAN } from "@/lib/accountTypes";
 import { PaymentNotConfiguredError, startBrandSignup } from "@/lib/brandSignup";
 import { str, validEmail } from "@/lib/applications";
 
@@ -13,10 +13,6 @@ const SOURCE_OPTIONS = new Set(["instagram", "tiktok", "friend_or_referral", "se
 // A valid application creates the account (pending_payment) and emails the
 // applicant the payment link. hey@qoyl.live gets an alert for every submission.
 export async function POST(request: Request) {
-  // TEMP (remove after confirming the Vercel deploy picked up the env var):
-  // reads the link on every request and logs only its first 30 characters.
-  console.log("stripe url:", (process.env.STRIPE_LINK_BRAND_EARLY_STAGE?.slice(0, 30) ?? "NOT SET") + "...");
-
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -42,9 +38,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const stripeUrl = process.env.STRIPE_LINK_BRAND_EARLY_STAGE;
+  // Try the new env var first; fall back to the legacy one while the new
+  // Stripe link is being configured in Vercel.
+  const stripeUrl =
+    process.env.STRIPE_LINK_BRAND_STARTER ?? process.env.STRIPE_LINK_BRAND_EARLY_STAGE;
   if (!stripeUrl) {
-    console.error("STRIPE_LINK_BRAND_EARLY_STAGE is not set");
+    console.error("No Stripe link configured (tried STRIPE_LINK_BRAND_STARTER, STRIPE_LINK_BRAND_EARLY_STAGE)");
     return NextResponse.json(
       { success: false, message: "Payment configuration error. Contact hey@qoyl.live." },
       { status: 500 }
@@ -100,7 +99,7 @@ export async function POST(request: Request) {
       ["BRAND", companyName],
       ["CONTACT", contactName],
       ["EMAIL", email],
-      ["PLAN", BRAND_PLAN.price],
+      ["PLAN", `${STARTER_PLAN.label} · ${STARTER_PLAN.price}`],
       ["WEBSITE", website ?? ""],
       ["INSTAGRAM", instagram ?? ""],
       ["PRODUCT TO SCORE", productToScore ?? ""],

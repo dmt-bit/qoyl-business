@@ -33,7 +33,7 @@ export default function AccountPage() {
           <Row label="Email" value={account.email} />
           <Row label="Website" value={account.website || "—"} />
           <Row label="Instagram" value={account.instagram_handle || "—"} />
-          <Row label="Plan" value="Brand intelligence · $99/month" />
+          <Row label="Plan" value="Starter · $99/month · founding rate" />
           <Row label="Status" value={account.status} />
           <Row
             label="Member since"
